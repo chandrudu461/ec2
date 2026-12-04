@@ -50,7 +50,22 @@ Use any combination of `idea`, `referenceText`, `referenceUrl`, or `referenceFil
 
 - Gemini can inspect uploaded video with its audio, up to the first three minutes. Public YouTube references use Gemini’s video input. Other public HTTPS URLs use its URL context tool.
 - OpenAI can inspect sampled frames from uploaded video, up to the first two minutes of frames. Include the transcript if its spoken content matters. Its web search tool can read accessible public pages.
-- References are sent to the selected provider. Output uses three reusable diagram layouts in the series’ dark teal and lime style. The workflow produces local artifacts and has no publishing or scheduling integration.
+- References are sent to the selected provider. Output uses three reusable diagram layouts in the series’ dark teal and lime style. The workflow saves local artifacts and can send completed Shorts to your private Telegram chat.
+
+## Telegram delivery
+
+Create a dedicated bot with [@BotFather](https://t.me/BotFather) using `/newbot`. Run the pairing helper on the EC2 instance, from your Shorts checkout:
+
+```sh
+python3 scripts/configure-telegram.py
+sudo docker compose up -d --no-build
+```
+
+The helper prompts for the bot token without echoing it, then asks you to send a one-time pairing message to the bot. It saves the token and your private numeric chat ID to the local `.env` file with mode 0600. Use `docker compose` without `sudo` if your account already has Docker access. For native CLI runs, export the Telegram settings in the shell.
+
+When a render passes verification, both the service and CLI send the MP4 as a playable Telegram video with its title and custom cover. The MP4 stays in your output directory or jobs volume. Telegram's cloud Bot API accepts videos up to 50 MB. Keep both configuration values unset to disable delivery.
+
+The completed job includes a separate `result.telegram` status. Configured deliveries write `delivery.json` beside the video. Delivery failures leave the verified video available. An interrupted or timed-out upload is marked `unknown` because Telegram may already have received it. Check your chat before trying again. [Telegram Bot API](https://core.telegram.org/bots/api#sendvideo)
 
 ## CLI and offline smoke test
 

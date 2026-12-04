@@ -134,7 +134,8 @@ h1 em {
   letter-spacing: -0.045em;
 }
 .authored-thumb {
-  top: 298px;
+  top: 335px;
+  z-index: 1;
 }
 .episode-diagram {
   top: 685px;
@@ -194,11 +195,13 @@ h1 em {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 29px 25px 38px;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: 30px 25px 32px;
 }
 .layout-compare .diagram-card strong {
-  font-size: 57px;
+  font-size: 55px;
+  margin-top: auto;
 }
 .layout-flow {
   gap: 12px;
@@ -219,12 +222,69 @@ h1 em {
   font: 800 52px/1 var(--display);
   color: var(--lime);
 }
-.cover-diagram .authored-heading {
-  display: none;
+
+.status-mark {
+  width: 100px;
+  aspect-ratio: 1;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 14%, #102e27);
+  font: 800 62px/1 var(--body);
 }
-.cover-diagram .episode-diagram {
-  top: 920px;
+.cover-scene {
+  top: 835px;
+  min-height: 540px;
+  display: grid;
+  align-items: center;
 }
-.cover-diagram .diagram-card {
-  min-height: 380px;
+.cover-orbit {
+  position: absolute;
+  inset: 3% -5%;
+  border: 1px solid #b6ff8a42;
+  border-radius: 50%;
+  rotate: -13deg;
+  background: radial-gradient(
+    ellipse,
+    #54793656 0%,
+    #183f2a22 60%,
+    transparent 77%
+  );
+  box-shadow:
+    0 0 0 24px #84a85a12,
+    0 0 0 49px #a8d56e0a;
+}
+.cover-cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 28px;
+}
+.cover-cards .diagram-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 29px;
+  min-height: 365px;
+  border-width: 3px;
+  border-radius: 34px;
+  box-shadow: 0 22px 45px #030d09a0;
+}
+.cover-cards .diagram-card:first-child {
+  rotate: -5deg;
+}
+.cover-cards .diagram-card:last-child {
+  rotate: 5deg;
+  translate: 0 25px;
+}
+.cover-cards .diagram-label {
+  font-size: 26px;
+}
+.cover-cards .diagram-card strong {
+  font-size: 50px;
+  margin-top: auto;
 }

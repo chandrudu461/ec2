@@ -11,6 +11,7 @@ import {
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createProvider, planEpisode } from "./providers.mjs";
+import { deliverTelegram } from "./telegram.mjs";
 import { validateEpisode } from "./episode.mjs";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
@@ -360,5 +361,13 @@ export async function generate({
   await json(join(deliverables, "verification.json"), report);
   await rename(deliverables, output);
   await rm(work, { recursive: true, force: true });
-  return report;
+  const delivery = await deliverTelegram({
+    output,
+    title: episode.title,
+    verification: report,
+  }).catch(() => ({
+    status: "unknown",
+    reason: "delivery_record_unavailable",
+  }));
+  return { ...report, telegram: delivery };
 }

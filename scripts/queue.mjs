@@ -16,6 +16,8 @@ import {
   validateInput,
 } from "./pipeline.mjs";
 
+import { recoverTelegramDelivery } from "./telegram.mjs";
+
 const objectPath = "job.json";
 const allowedId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/u;
 const now = () => new Date().toISOString();
@@ -115,7 +117,12 @@ export async function createQueue(dir, runner = generate) {
         ? {
             status: "completed",
             stage: "completed",
-            result: JSON.parse(committed),
+            result: {
+              ...JSON.parse(committed),
+              telegram: await recoverTelegramDelivery(
+                join(jobDir(id), "result"),
+              ),
+            },
           }
         : {
             status: "failed",
@@ -171,8 +178,13 @@ export async function createQueue(dir, runner = generate) {
     const job = await get(id);
     if (job?.status !== "completed") return null;
     const path = join(jobDir(id), "result", name);
-    await access(path);
-    return path;
+    try {
+      await access(path);
+      return path;
+    } catch (error) {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    }
   }
   return {
     get,

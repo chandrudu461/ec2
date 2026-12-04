@@ -59,7 +59,18 @@ function publicJob(job) {
   const { input, reference, ...status } = job;
   return {
     ...status,
-    ...(job.status === "completed" ? { files: [...files.keys()] } : {}),
+    ...(job.status === "completed"
+      ? {
+          files: [
+            ...files.keys(),
+            ...(job.result?.telegram &&
+            job.result.telegram.status !== "disabled" &&
+            job.result.telegram.reason !== "delivery_record_unavailable"
+              ? ["delivery.json"]
+              : []),
+          ],
+        }
+      : {}),
   };
 }
 
@@ -92,12 +103,12 @@ async function handle(req, res) {
         ? reply(res, 200, publicJob(job))
         : reply(res, 404, { error: "Job not found" });
     }
-    if (files.has(name)) {
+    if (files.has(name) || name === "delivery.json") {
       const file = await queue.artifact(id, name);
       if (file) {
         const { size } = await stat(file);
         res.writeHead(200, {
-          "content-type": files.get(name),
+          "content-type": files.get(name) ?? "application/json",
           "content-length": size,
           "content-disposition": `attachment; filename="${name}"`,
           "cache-control": "no-store",

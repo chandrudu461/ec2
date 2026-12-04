@@ -35,7 +35,7 @@ test("OpenAI composes and reviews the full plan, logging separate token usage", 
       const request = JSON.parse(options.body);
       assert.equal(request.store, false);
       assert.equal(request.text.format.strict, true);
-      if (calls === 1) assert.match(request.instructions, /Review the draft/);
+      if (calls === 1) assert.match(request.instructions, /Check the opening and cover/);
       calls++;
       return new Response(
         JSON.stringify({

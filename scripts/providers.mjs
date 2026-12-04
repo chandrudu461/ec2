@@ -196,7 +196,7 @@ export async function planEpisode(api, input, media = []) {
     feedback = error.message;
   }
   const final = await call("review", {
-    instructions: `${productionBrief}\nReview the draft for correctness, pacing, plain language and caption length. Fix defects. Preserve good details and return the entire corrected episode.`,
+    instructions: `${productionBrief}\nCheck the opening and cover at phone size, the causal sequence, the accuracy of the fix, and whether the visual states match the narration. Remove repeated copy and needless exposition. Preserve concrete details and return the whole corrected episode.`,
     prompt: safeJson({ brief, draft, validationFeedback: feedback }),
   });
   return { episode: validateEpisode(JSON.parse(final)), usage };

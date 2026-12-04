@@ -49,3 +49,9 @@ This is the authoritative project spec. SCRIPT.md is the publication copy and PR
 - Current state / resume here. The Linux arm64 container completed an authenticated HTTP job using mocked OpenAI responses and real Kokoro, Remotion, and FFmpeg. Its output verified at 53.547 seconds, H.264/AAC, 1080 × 1920, 30 fps, with a separate PNG. The native offline run and mocked adapter tests also passed.
 - The replacement commit removes the previous tracked application and PEM file from the branch tip. Earlier Git commits remain recoverable. No API key, service token, weights, or generated media is tracked.
 - To deploy, provision EC2 with Docker and Compose, configure one provider and the service token in `.env`, then use the documented `docker compose up --build -d` entry point. Paid provider calls, EC2 deployment, and Linux amd64 rendering remain unverified. The next production check is one real idea-to-video job with the selected provider on the intended instance.
+
+## 8. Telegram delivery and editorial update — 2026-12-05
+
+- Optional Telegram delivery sends a verified MP4 and its custom cover to one paired private chat. Chose the common generation path so queued and CLI renders behave the same. Output is committed before sending. Persist the delivery result and leave ambiguous uploads for manual inspection because Telegram may already have posted the message.
+- A dedicated thumbnail layout and marked status cards improve the opening and cover. The authoring prompts prioritize a concrete opening, one causal mechanism, shorter caption lines, and a concise takeaway. The episode JSON contract and offline path still work with existing plans.
+- Verified seven tests, lint, type checks and a full fixture render with a mocked Telegram response. Checked the cover and opening frame at phone size. Live Telegram delivery requires BotFather pairing on the host, as documented in the README.

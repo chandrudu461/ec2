@@ -1,10 +1,4 @@
-import {
-  AbsoluteFill,
-  Html5Audio,
-  Sequence,
-  staticFile,
-  useCurrentFrame,
-} from "remotion";
+import { Html5Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { Caption } from "@remotion/captions";
 import { Backdrop, Captions, Masthead, ease } from "./visuals";
 
@@ -69,6 +63,31 @@ export const placeholder: ProductionProps = {
 const titleSize = (a: string, b: string, max: number) =>
   Math.min(max, 1390 / Math.max(a.length, b.length, 10));
 
+const marks = { neutral: "•", positive: "✓", negative: "×" };
+
+function DiagramCard({
+  item,
+  showMark = false,
+}: {
+  item: Item;
+  showMark?: boolean;
+}) {
+  return (
+    <div className={`diagram-card tone-${item.tone}`}>
+      <div className="diagram-label">
+        <span />
+        {item.label}
+      </div>
+      {showMark && (
+        <div className="status-mark" aria-hidden>
+          {marks[item.tone]}
+        </div>
+      )}
+      <strong>{item.detail}</strong>
+    </div>
+  );
+}
+
 function Diagram({ scene, beats }: { scene: Scene; beats: number[] }) {
   const frame = useCurrentFrame();
   return (
@@ -103,13 +122,7 @@ function Diagram({ scene, beats }: { scene: Scene; beats: number[] }) {
                   ↓
                 </div>
               )}
-              <div className={`diagram-card tone-${item.tone}`}>
-                <div className="diagram-label">
-                  <span />
-                  {item.label}
-                </div>
-                <strong>{item.detail}</strong>
-              </div>
+              <DiagramCard item={item} showMark={scene.layout === "compare"} />
             </div>
           );
         })}
@@ -179,16 +192,14 @@ export function Cover({ episode }: ProductionProps) {
           <em>{accent}</em>
         </h1>
       </div>
-      <AbsoluteFill className="cover-diagram">
-        <Diagram
-          scene={{
-            ...scene,
-            layout: "compare",
-            items: scene.items.slice(0, 2),
-          }}
-          beats={[0]}
-        />
-      </AbsoluteFill>
+      <div className="cover-scene safe" aria-label={scene.headline}>
+        <div className="cover-orbit" aria-hidden />
+        <div className="cover-cards">
+          {scene.items.slice(0, 2).map((item, index) => (
+            <DiagramCard key={index} item={item} showMark />
+          ))}
+        </div>
+      </div>
     </Backdrop>
   );
 }
