@@ -1,0 +1,20 @@
+services:
+  shorts:
+    build: .
+    restart: unless-stopped
+    init: true
+    shm_size: 512m
+    stop_grace_period: 15m
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - jobs:/data/jobs
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  jobs:

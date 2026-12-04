@@ -1,0 +1,230 @@
+:root {
+  --ink: #eff7e9;
+  --dark: #071b19;
+  --panel: #102e27;
+  --lime: #d3fc66;
+  --mint: #81ecd5;
+  --muted: #9abdb1;
+  --red: #ff947f;
+  --line: #33554a;
+  --display: "Bricolage Grotesque Variable", Arial, sans-serif;
+  --body: "DM Sans Variable", Arial, sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+.canvas {
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 27% 29%,
+    #143e33 0%,
+    #0a2520 49%,
+    #061815 89%
+  );
+  color: var(--ink);
+  font: 600 38px/1.15 var(--body);
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#8cd8ab13 1px, transparent 1px),
+    linear-gradient(90deg, #8cd8ab13 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(#000 5%, #000 70%, transparent 93%);
+}
+.rings {
+  position: absolute;
+  width: 930px;
+  height: 930px;
+  border-radius: 50%;
+  top: 390px;
+  right: -420px;
+  border: 1px solid #b4ef8820;
+  box-shadow:
+    0 0 0 64px #b4ef8809,
+    0 0 0 128px #b4ef8808,
+    0 0 0 194px #b4ef8807;
+}
+.safe {
+  position: absolute;
+  left: 90px;
+  right: 150px;
+}
+.mast {
+  top: 132px;
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  font: 800 28px/1 var(--body);
+  letter-spacing: 3.5px;
+}
+.mark {
+  width: 48px;
+  height: 38px;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  transform: skew(-13deg);
+}
+.mark i {
+  display: block;
+  width: 11px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--lime);
+}
+.mark i:nth-child(2) {
+  height: 24px;
+}
+.mark i:nth-child(3) {
+  height: 36px;
+}
+.mast-line {
+  height: 1px;
+  background: #80ac9075;
+  flex: 1;
+}
+.heading {
+  top: 255px;
+}
+.kicker {
+  font: 800 29px/1.2 var(--body);
+  letter-spacing: 3.4px;
+  color: var(--muted);
+  margin: 0 0 26px;
+}
+h1 {
+  margin: 0;
+  font: 800 116px/0.91 var(--display);
+  letter-spacing: -6px;
+}
+h1 em {
+  color: var(--lime);
+  font-style: normal;
+}
+.captions {
+  top: 1488px;
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+.caption-box {
+  max-width: 100%;
+  padding: 17px 28px 21px;
+  border: 2px solid #8fb5a14d;
+  border-radius: 23px;
+  background: #071815f2;
+  box-shadow: 0 12px 32px #020b094a;
+  font: 750 50px/1.09 var(--body);
+  letter-spacing: -0.8px;
+  text-wrap: balance;
+}
+.authored-heading {
+  top: 264px;
+}
+.authored-heading h1,
+.authored-thumb h1 {
+  overflow-wrap: anywhere;
+  line-height: 0.97;
+  letter-spacing: -0.045em;
+}
+.authored-thumb {
+  top: 298px;
+}
+.episode-diagram {
+  top: 685px;
+  display: grid;
+  align-items: center;
+  gap: 26px;
+}
+.layout-compare {
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 22px;
+  top: 720px;
+}
+.diagram-unit {
+  min-width: 0;
+}
+.diagram-card {
+  --tone: #92d7cb;
+  border: 2px solid var(--tone);
+  border-radius: 26px;
+  background: linear-gradient(145deg, #1a3d30, #102a24);
+  box-shadow: 0 11px 0 #03161286;
+  color: var(--ink);
+  padding: 24px 28px 29px;
+}
+.diagram-card.tone-positive {
+  --tone: var(--lime);
+}
+.diagram-card.tone-negative {
+  --tone: var(--red);
+}
+.diagram-label {
+  color: var(--tone);
+  font: 850 30px/1.1 var(--body);
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
+}
+.diagram-label span {
+  height: 13px;
+  width: 13px;
+  flex: 0 0 13px;
+  background: var(--tone);
+  border-radius: 50%;
+}
+.diagram-card strong {
+  display: block;
+  font: 780 50px/1.02 var(--display);
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.layout-compare .diagram-card {
+  min-height: 370px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 29px 25px 38px;
+}
+.layout-compare .diagram-card strong {
+  font-size: 57px;
+}
+.layout-flow {
+  gap: 12px;
+  top: 625px;
+}
+.layout-flow .diagram-card {
+  padding: 20px 28px;
+}
+.layout-flow .diagram-card strong {
+  font-size: 41px;
+}
+.layout-flow .diagram-label {
+  margin-bottom: 8px;
+}
+.diagram-arrow {
+  text-align: center;
+  margin: -7px 0 5px;
+  font: 800 52px/1 var(--display);
+  color: var(--lime);
+}
+.cover-diagram .authored-heading {
+  display: none;
+}
+.cover-diagram .episode-diagram {
+  top: 920px;
+}
+.cover-diagram .diagram-card {
+  min-height: 380px;
+}

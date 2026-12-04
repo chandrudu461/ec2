@@ -1,0 +1,119 @@
+{
+  "title": "Why Checking Twice Still Double-Books a Slot",
+  "thumbnail": { "headline": "BOOKED", "accent": "TWICE?" },
+  "scenes": [
+    {
+      "layout": "compare",
+      "eyebrow": "CRICKET TURF · 7 PM",
+      "headline": "One pitch.",
+      "accent": "Two bookings.",
+      "items": [
+        { "label": "TEAM A", "detail": "Confirmed", "tone": "positive" },
+        { "label": "TEAM B", "detail": "Confirmed", "tone": "positive" }
+      ],
+      "narration": [
+        "We checked twice.",
+        "How did two teams still book the same pitch?"
+      ]
+    },
+    {
+      "layout": "compare",
+      "eyebrow": "REWIND · SAME SLOT",
+      "headline": "Two teams",
+      "accent": "check at once.",
+      "items": [
+        { "label": "TEAM A", "detail": "Slot is free", "tone": "positive" },
+        { "label": "TEAM B", "detail": "Slot is free", "tone": "positive" }
+      ],
+      "narration": [
+        "Rewind. Two teams tap Book for the same seven P M slot.",
+        "Both requests check availability. The slot is free."
+      ]
+    },
+    {
+      "layout": "flow",
+      "eyebrow": "THE RECHECK",
+      "headline": "Both pass.",
+      "accent": "Zero saves.",
+      "items": [
+        {
+          "label": "TEAM A RECHECKS",
+          "detail": "Still free",
+          "tone": "positive"
+        },
+        {
+          "label": "TEAM B RECHECKS",
+          "detail": "Still free",
+          "tone": "positive"
+        },
+        { "label": "BOOKINGS SAVED", "detail": "Zero", "tone": "neutral" }
+      ],
+      "narration": [
+        "Team A checks again. Still free.",
+        "Before A saves, Team B checks again too.",
+        "Both rechecks pass. Neither team has saved yet."
+      ]
+    },
+    {
+      "layout": "stack",
+      "eyebrow": "TWO CONFIRMATIONS",
+      "headline": "The race",
+      "accent": "condition.",
+      "items": [
+        {
+          "label": "FIRST",
+          "detail": "Both teams read the same state",
+          "tone": "neutral"
+        },
+        { "label": "THEN", "detail": "Both requests save", "tone": "negative" }
+      ],
+      "narration": [
+        "Then both requests save. Both teams get a confirmation.",
+        "That’s a race condition. The result depends on the order those steps happen."
+      ]
+    },
+    {
+      "layout": "flow",
+      "eyebrow": "THE FIX · FIXED SLOTS",
+      "headline": "One booking",
+      "accent": "per slot ID.",
+      "items": [
+        { "label": "SAME SLOT ID", "detail": "slot_7pm", "tone": "neutral" },
+        {
+          "label": "DATABASE RULE",
+          "detail": "UNIQUE(slot_id)",
+          "tone": "positive"
+        },
+        {
+          "label": "SECOND INSERT",
+          "detail": "Duplicate rejected",
+          "tone": "negative"
+        }
+      ],
+      "narration": [
+        "For fixed time slots, give each slot its own I D.",
+        "Then make the slot I D unique in the bookings table.",
+        "One insert succeeds. The database rejects the other as a duplicate."
+      ]
+    },
+    {
+      "layout": "compare",
+      "eyebrow": "THE TAKEAWAY",
+      "headline": "Check to show.",
+      "accent": "Write to claim.",
+      "items": [
+        { "label": "TEAM A", "detail": "Confirmed", "tone": "positive" },
+        {
+          "label": "TEAM B",
+          "detail": "Slot already booked",
+          "tone": "negative"
+        }
+      ],
+      "narration": [
+        "The app replies, Slot already booked.",
+        "Use the availability check to show what’s free.",
+        "Let the database decide who gets the slot."
+      ]
+    }
+  ]
+}
